@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolivia — Tierra de Maravillas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soft-gold: #f4c842;
+    --cream: #fff8f0;
+    --dark: #0d0010;
+    --card-bg: rgba(255,255,255,0.04);
+    --neon-pink: #ff2d78;
+    --neon-violet: #bf5fff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  .cursor {
+    width: 12px; height: 12px; background: var(--neon-pink);
+    border-radius: 50%; position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    box-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+    mix-blend-mode: screen; transition: left .07s, top .07s;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── BG ORBS ── */
+  .bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.16;
+         animation: orbFloat 14s ease-in-out infinite; }
+  .orb1 { width:520px;height:520px;background:#c0392b;top:-120px;left:-120px;animation-delay:0s; }
+  .orb2 { width:420px;height:420px;background:#8e44ad;top:40%;right:-100px;animation-delay:-5s; }
+  .orb3 { width:360px;height:360px;background:#16a085;bottom:-100px;left:30%;animation-delay:-9s; }
+  @keyframes orbFloat {
+    0%,100%{ transform:translate(0,0) scale(1); }
+    33%{ transform:translate(35px,-45px) scale(1.08); }
+    66%{ transform:translate(-25px,30px) scale(0.94); }
+  }
+
+  /* ── SPARKLES ── */
+  .sparkles { position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden; }
+  .sparkle { position:absolute;width:3px;height:3px;border-radius:50%;opacity:0;
+             animation:sparkleA var(--dur,4s) ease-in-out infinite; }
+  @keyframes sparkleA {
+    0%{opacity:0;transform:translateY(0) scale(0);}
+    20%{opacity:1;transform:translateY(-18px) scale(1);}
+    80%{opacity:.4;transform:translateY(-80px) scale(.5);}
+    100%{opacity:0;transform:translateY(-120px) scale(0);}
+  }
+
+  /* ════════════ MAIN PAGE ════════════ */
+  .hero { position:relative;z-index:1;text-align:center;padding:90px 20px 55px; }
+  .hero-eyebrow {
+    font-family:'Dancing Script',cursive;font-size:clamp(1.1rem,2.5vw,1.5rem);
+    color:var(--neon-pink);letter-spacing:.12em;
+    text-shadow:0 0 14px var(--neon-pink),0 0 30px var(--neon-pink);
+    animation:pulseText 2.5s ease-in-out infinite;margin-bottom:14px;
+  }
+  @keyframes pulseText {
+    0%,100%{opacity:1;text-shadow:0 0 14px var(--neon-pink),0 0 30px var(--neon-pink);}
+    50%{opacity:.65;text-shadow:0 0 6px var(--neon-pink);}
+  }
+  .hero h1 {
+    font-family:'Playfair Display',serif;font-size:clamp(3.2rem,10vw,7.5rem);
+    font-weight:900;line-height:1;
+    background:linear-gradient(135deg,#fff 0%,#f4c842 40%,#ff3d8b 70%,#bf5fff 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    animation:titleGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes titleGlow {
+    from{filter:drop-shadow(0 0 20px rgba(255,61,139,.4));}
+    to{filter:drop-shadow(0 0 55px rgba(255,61,139,.85)) drop-shadow(0 0 90px rgba(191,95,255,.4));}
+  }
+  .hero-subtitle {
+    font-size:clamp(1rem,2.5vw,1.4rem);font-style:italic;
+    color:rgba(255,248,240,.65);margin-top:18px;letter-spacing:.08em;
+  }
+  .hero-line {
+    width:200px;height:2px;margin:28px auto;
+    background:linear-gradient(90deg,transparent,var(--neon-pink),var(--neon-violet),transparent);
+    box-shadow:0 0 12px var(--neon-pink);
+    animation:lineGlow 2s ease-in-out infinite alternate;
+  }
+  @keyframes lineGlow {
+    from{box-shadow:0 0 8px var(--neon-pink);opacity:.7;}
+    to{box-shadow:0 0 26px var(--neon-pink),0 0 44px var(--neon-violet);opacity:1;}
+  }
+
+  .departments-section {
+    position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:10px 24px 80px;
+  }
+  .section-title {
+    text-align:center;font-family:'Playfair Display',serif;
+    font-size:clamp(1.3rem,3vw,1.9rem);font-style:italic;color:var(--soft-gold);
+    margin-bottom:44px;text-shadow:0 0 18px rgba(244,200,66,.45);
+  }
+  .grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:26px; }
+
+  /* ── CARDS ── */
+  .dept-card {
+    position:relative;background:var(--card-bg);
+    border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;
+    cursor:pointer;
+    transition:transform .4s cubic-bezier(.175,.885,.32,1.275),box-shadow .4s ease;
+    backdrop-filter:blur(12px);animation:cardIn .6s ease both;
+  }
+  .dept-card:nth-child(1){animation-delay:.05s}.dept-card:nth-child(2){animation-delay:.10s}
+  .dept-card:nth-child(3){animation-delay:.15s}.dept-card:nth-child(4){animation-delay:.20s}
+  .dept-card:nth-child(5){animation-delay:.25s}.dept-card:nth-child(6){animation-delay:.30s}
+  .dept-card:nth-child(7){animation-delay:.35s}.dept-card:nth-child(8){animation-delay:.40s}
+  .dept-card:nth-child(9){animation-delay:.45s}
+  @keyframes cardIn {
+    from{opacity:0;transform:translateY(40px) scale(.95);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+  .dept-card:hover {
+    transform:translateY(-10px) scale(1.025);
+    box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 30px var(--c1),0 0 60px rgba(0,0,0,.3);
+  }
+  .neon-border {
+    position:absolute;inset:-2px;border-radius:22px;z-index:-1;
+    background:linear-gradient(135deg,var(--c1),var(--c2),var(--c1));
+    background-size:300% 300%;opacity:0;transition:opacity .4s ease;
+    animation:borderSpin 3s linear infinite;
+  }
+  .dept-card:hover .neon-border { opacity:1; }
+  @keyframes borderSpin {
+    0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}
+  }
+
+  .card-flag-strip { height:7px;width:100%;position:absolute;top:0;left:0;z-index:4;display:flex; }
+  .card-flag-strip span { flex:1; }
+
+  .card-photos { position:relative;height:180px;overflow:hidden; }
+  .card-photo {
+    position:absolute;inset:0;background-size:cover;background-position:center;
+    transition:opacity .8s ease,transform .8s ease;
+  }
+  .card-photo:nth-child(2){ opacity:0; }
+  .dept-card:hover .card-photo:nth-child(1){ opacity:0;transform:scale(1.05); }
+  .dept-card:hover .card-photo:nth-child(2){ opacity:1;transform:scale(1.05); }
+  .card-photo-overlay {
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to bottom,transparent 40%,rgba(13,0,16,.88) 100%);
+  }
+
+  .card-emblem {
+    position:absolute;bottom:-18px;right:14px;width:52px;height:52px;z-index:3;
+    font-size:2rem;line-heigh: ;t:52px;text-align:center;
+    filter:drop-shadow(0 0 8px var(--c1));transition:transform .4s ease,filter .4s ease;
+  }
+  .dept-card:hover .card-emblem {
+    transform:scale(1.18) rotate(-5deg);
+    filter:drop-shadow(0 0 18px var(--c1)) drop-shadow(0 0 32px var(--c2));
+  }
+
+  .card-body { position:relative;z-index:2;padding:26px 18px 20px; }
+  .card-dept-name {
+    font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:#fff;
+    text-shadow:0 0 14px var(--c1);margin-bottom:3px;
+  }
+  .card-capital {
+    font-family:'Dancing Script',cursive;font-size:.98rem;
+    color:var(--soft-gold);margin-bottom:10px;opacity:.85;
+  }
+  .card-stats { display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px; }
+  .stat-pill {
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+    border-radius:100px;padding:3px 10px;font-size:.73rem;
+    color:rgba(255,248,240,.8);letter-spacing:.04em;
+  }
+  .stat-pill span { color:var(--c1);font-weight:600; }
+  .card-btn {
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+    color:#fff;border:none;border-radius:100px;padding:8px 20px;
+    font-family:'Cormorant Garamond',serif;font-size:.9rem;letter-spacing:.06em;
+    cursor:pointer;transition:box-shadow .3s ease,transform .2s ease;
+  }
+  .card-btn:hover { box-shadow:0 0 22px var(--c1),0 0 44px var(--c2);transform:scale(1.06); }
+
+  .scroll-hint {
+    text-align:center;position:relative;z-index:1;padding:8px;
+    font-family:'Dancing Script',cursive;color:rgba(255,110,180,.5);font-size:.9rem;
+    animation:bounce 2s ease-in-out infinite;margin-bottom:16px;
+  }
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  .main-footer {
+    position:relative;z-index:1;text-align:center;padding:28px;
+    font-family:'Dancing Script',cursive;font-size:1.1rem;color:rgba(255,110,180,.55);
+    border-top:1px solid rgba(255,255,255,.06);
+  }
+
+  /* ════════════ DEPT PAGE ════════════ */
+  #dept-page { position:relative; }
+  .dept-bg { position:fixed;inset:0;z-index:0;transition:background .8s ease; }
+  .dept-bg::after { content:'';position:absolute;inset:0;background:rgba(0,0,0,.55); }
+
+  .back-nav { position:fixed;top:20px;left:20px;z-index:100; }
+  .back-btn {
+    display:flex;align-items:center;gap:8px;
+    background:rgba(0,0,0,.5);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:100px;
+    padding:10px 22px;font-family:'Cormorant Garamond',serif;
+    font-size:1rem;letter-spacing:.06em;cursor:pointer;transition:all .3s ease;
+  }
+  .back-btn:hover {
+    background:rgba(255,45,120,.28);border-color:var(--neon-pink);
+    box-shadow:0 0 22px var(--neon-pink);transform:translateX(-4px);
+  }
+
+  .dept-hero { position:relative;z-index:1;text-align:center;padding:85px 20px 40px; }
+
+  /* ── FLAG ANIMATION ── */
+  .flag-container {
+    width:230px;height:138px;margin:0 auto 28px;border-radius:8px;overflow:hidden;
+    position:relative;
+    box-shadow:0 0 0 3px rgba(255,255,255,.15),
+               0 0 30px var(--d-c1,#ff3d8b),0 0 70px rgba(0,0,0,.4);
+    animation:flagWave 3s ease-in-out infinite,flagGlow 2s ease-in-out infinite alternate;
+    transform-origin:left center;
+  }
+  @keyframes flagWave {
+    0%,100%{transform:skewX(0deg) scaleX(1);}
+    25%{transform:skewX(2.5deg) scaleX(1.015);}
+    75%{transform:skewX(-2deg) scaleX(.99);}
+  }
+  @keyframes flagGlow {
+    from{box-shadow:0 0 20px var(--d-c1,#ff3d8b),0 0 40px rgba(0,0,0,.3);}
+    to{box-shadow:0 0 45px var(--d-c1,#ff3d8b),0 0 90px var(--d-c2,#bf5fff),0 0 130px rgba(255,61,139,.25);}
+  }
+  .flag-inner {
+    width:100%;height:100%;display:flex;flex-direction:column;
+    animation:flagRipple 4s ease-in-out infinite;
+  }
+  @keyframes flagRipple {
+    0%,100%{clip-path:polygon(0 0,100% 2%,100% 98%,0 100%);}
+    25%{clip-path:polygon(0 0,100% 0%,100% 100%,0 96%);}
+    50%{clip-path:polygon(0 2%,100% 0%,100% 96%,0 100%);}
+    75%{clip-path:polygon(0 0%,100% 4%,100% 96%,0 100%);}
+  }
+  .flag-stripe { flex:1; }
+  .flag-emblem {
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    font-size:2.6rem;filter:drop-shadow(0 2px 8px rgba(0,0,0,.8));
+    animation:emblemPulse 4s ease-in-out infinite;
+  }
+  @keyframes emblemPulse {
+    0%,100%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-50%,-50%) scale(1.12);}
+  }
+
+  .dept-hero-name {
+    font-family:'Playfair Display',serif;font-size:clamp(2.6rem,7vw,5.2rem);
+    font-weight:900;line-height:1;
+    background:linear-gradient(135deg,#fff,var(--soft-gold) 50%,var(--d-c1,#ff3d8b));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    animation:deptGlow 2.5s ease-in-out infinite alternate;margin-bottom:8px;
+  }
+  @keyframes deptGlow {
+    from{filter:drop-shadow(0 0 14px var(--d-c1,#ff3d8b));}
+    to{filter:drop-shadow(0 0 42px var(--d-c1,#ff3d8b)) drop-shadow(0 0 75px var(--d-c2,#bf5fff));}
+  }
+  .dept-hero-country {
+    font-family:'Dancing Script',cursive;font-size:1.3rem;
+    color:var(--soft-gold);opacity:.82;text-shadow:0 0 12px rgba(244,200,66,.45);
+  }
+
+  .dept-content { position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:16px 24px 80px; }
+
+  /* INFO */
+  .info-grid {
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));
+    gap:14px;margin-bottom:44px;
+  }
+  .info-card {
+    background:rgba(255,255,255,.04);backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 16px;text-align:center;
+    transition:transform .3s ease,box-shadow .3s ease;animation:infoIn .5s ease both;
+  }
+  .info-card:hover {
+    transform:translateY(-6px);
+    box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 20px var(--d-c1,#ff3d8b);
+    border-color:rgba(255,110,180,.3);
+  }
+  @keyframes infoIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  .info-card:nth-child(1){animation-delay:.10s}.info-card:nth-child(2){animation-delay:.18s}
+  .info-card:nth-child(3){animation-delay:.26s}.info-card:nth-child(4){animation-delay:.34s}
+  .info-card:nth-child(5){animation-delay:.42s}
+  .info-icon {
+    font-size:1.9rem;margin-bottom:7px;display:block;
+    filter:drop-shadow(0 0 7px var(--d-c1,#ff3d8b));
+    animation:iconFloat 3.2s ease-in-out infinite;
+  }
+  @keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .info-label { font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,248,240,.48);margin-bottom:5px; }
+  .info-value { font-family:'Playfair Display',serif;font-size:1.02rem;color:#fff;line-height:1.3; }
+  .info-value.hl { color:var(--soft-gold);text-shadow:0 0 10px rgba(244,200,66,.4); }
+
+  /* PHOTOS */
+  .photos-title {
+    font-family:'Playfair Display',serif;font-size:1.55rem;font-style:italic;
+    color:var(--soft-gold);margin-bottom:18px;text-align:center;
+    text-shadow:0 0 14px rgba(244,200,66,.4);
+  }
+  .photos-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:44px; }
+  .dept-photo {
+    border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/3;cursor:zoom-in;
+  }
+  .dept-photo img { width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease; }
+  .dept-photo:hover img { transform:scale(1.08); }
+  .dept-photo-overlay {
+    position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 50%);
+  }
+  .photo-label {
+    position:absolute;bottom:0;left:0;right:0;padding:10px 14px 14px;
+    font-family:'Dancing Script',cursive;font-size:1rem;
+    color:rgba(255,248,240,.92);text-align:center;z-index:2;
+  }
+  .dept-photo::before {
+    content:'';position:absolute;inset:0;border-radius:16px;z-index:3;
+    box-shadow:inset 0 0 0 2px var(--d-c1,#ff3d8b);
+    opacity:0;transition:opacity .3s ease;
+  }
+  .dept-photo:hover::before { opacity:1;box-shadow:inset 0 0 0 2px var(--d-c1,#ff3d8b),0 0 20px var(--d-c1,#ff3d8b); }
+
+  /* DESC */
+  .dept-description {
+    background:rgba(255,255,255,.03);backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:30px 28px;
+    font-size:1.08rem;line-height:1.9;color:rgba(255,248,240,.84);font-style:italic;
+    position:relative;overflow:hidden;
+  }
+  .dept-description::before {
+    content:'❝';position:absolute;top:8px;left:14px;font-size:4.5rem;
+    color:var(--d-c1,#ff3d8b);opacity:.18;font-family:'Playfair Display',serif;line-height:1;
+  }
+  .neon-divider {
+    height:2px;margin:36px 0;
+    background:linear-gradient(90deg,transparent,var(--d-c1,#ff3d8b),var(--d-c2,#bf5fff),transparent);
+    box-shadow:0 0 12px var(--d-c1,#ff3d8b);
+  }
+
+  @media(max-width:600px){
+    .photos-grid{grid-template-columns:1fr;}
+    .info-grid{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="bg-orbs">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+</div>
+<div class="sparkles" id="sparkles"></div>
+
+<!-- ══ MAIN PAGE ══ -->
+<div id="main-page" class="page active">
+  <section class="hero">
+    <p class="hero-eyebrow">✦ Tierra de Maravillas ✦</p>
+    <h1>Bolivia</h1>
+    <div class="hero-line"></div>
+    <p class="hero-subtitle">Nueve departamentos · Infinita belleza · Un solo corazón</p>
+  </section>
+  <div class="scroll-hint">↓ Explora los departamentos ↓</div>
+  <section class="departments-section">
+    <p class="section-title">— Elige tu destino —</p>
+    <div class="grid" id="main-grid"></div>
+  </section>
+  <footer class="main-footer">Hecho con ♥ · Bolivia Hermosa · 2024</footer>
+</div>
+
+<!-- ══ DEPT PAGE ══ -->
+<div id="dept-page" class="page">
+  <div class="dept-bg" id="dept-bg"></div>
+  <nav class="back-nav">
+    <button class="back-btn" onclick="goHome()">← Menú Principal</button>
+  </nav>
+  <section class="dept-hero">
+    <div class="flag-container">
+      <div class="flag-inner" id="flag-inner"></div>
+      <span class="flag-emblem" id="flag-emblem"></span>
+    </div>
+    <h1 class="dept-hero-name" id="dept-hero-name"></h1>
+    <p class="dept-hero-country">República Plurinacional de Bolivia</p>
+  </section>
+  <div class="dept-content">
+    <div class="info-grid" id="info-grid"></div>
+    <div class="neon-divider" id="nd1"></div>
+    <div>
+      <h3 class="photos-title">✦ Galería de Imágenes ✦</h3>
+      <div class="photos-grid" id="photos-grid"></div>
+    </div>
+    <div class="neon-divider" id="nd2"></div>
+    <div class="dept-description" id="dept-desc"></div>
+  </div>
+</div>
+
+<script>
+/* CURSOR */
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = (e.clientX - 6) + 'px';
+  cursor.style.top  = (e.clientY - 6) + 'px';
+});
+
+/* SPARKLES */
+const sc = document.getElementById('sparkles');
+['#ff2d78','#bf5fff','#00e5ff','#ffe000','#ff6eb4','#7fff00'].forEach(c => {
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;`;
+    s.style.setProperty('--dur', (3 + Math.random()*5) + 's');
+    s.style.animationDelay = (Math.random()*7) + 's';
+    s.style.background = c;
+    s.style.boxShadow = `0 0 6px ${c},0 0 12px ${c}`;
+    sc.appendChild(s);
+  }
+});
+
+/* ══════════════════════════════════════
+   DATOS — 9 departamentos
+   Fotos locales: foto1.jpg … foto18.jpg
+   dept 1→foto1,foto2 | dept 2→foto3,foto4 | … | dept 9→foto17,foto18
+══════════════════════════════════════ */
+const departments = [
+
+  /* 1 · LA PAZ */
+  {
+    id:'lapaz', name:'La Paz', capital:'La Paz',
+    founded:'20 de julio de 1825',
+    population:'2.928.000 hab.', area:'133.985 km²',
+    climate:'Frío andino / Templado',
+    c1:'#d52b1e', c2:'#007a3d',
+    flagStripes:['#d52b1e','#f9d100','#007a3d'],
+    bg:'linear-gradient(135deg,#1a0000,#1a1200,#001a07)',
+    emblem:'🏔️',
+    photo1:'foto1.jpg', p1label:'Ciudad de La Paz',
+    photo2:'foto2.jpg', p2label:'Nevado Illimani',
+    desc:'La Paz, sede del gobierno boliviano, es una metrópolis andina enclavada en un cañón a más de 3.600 m de altitud. Rascacielos modernos conviven con mercados de brujas centenarios. El teleférico más alto del mundo conecta sus laderas de coloridas faldas. El Illimani de perfil inconfundible y el lago Titicaca —cuna de la civilización andina— la convierten en un destino de ensueño único en el planeta.'
+  },
+
+/* 2 · ORURO
+     Bandera: rojo ( un color horizontal) */
+  {
+    id:'oruro', name:'Oruro', capital:'Oruro',
+    founded:'1 de febrero de 1826',
+    population:'534.000 hab.', area:'53.588 km²',
+    climate:'Semiárido frío',
+    c1:'#cc0000', c2:'#006600',
+    flagStripes:['#cc0000','#006600'],
+    bg:'linear-gradient(135deg,#1a0000,#001200)',
+    emblem:'🎭',
+    photo1:'foto3.jpg', p1label:'Carnaval de Oruro',
+    photo2:'foto4.jpg', p2label:'Salar de Coipasa',
+    desc:'Oruro es el corazón cultural de Bolivia, famosa por su Carnaval declarado Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO. Las danzas de La Diablada, la Morenada y la Caporales llenan las calles de color y misticismo. La ciudad del altiplano guarda también minas históricas y el lago Poopó, espejo sagrado de los pueblos originarios uru-chipaya.'
+  },
+
+  /* 3 · POTOSÍ
+     Bandera: rojo . blanco (bicolor, alusión a la plata del Cerro Rico) */
+  {
+    id:'potosi', name:'Potosí', capital:'Potosí',
+    founded:'5 de noviembre de 1826',
+    population:'895.000 hab.', area:'118.218 km²',
+    climate:'Frío de alta montaña',
+    c1:'#aaaaaa', c2:'#555555',
+    flagStripes:['#d0d0d0','#707070'],
+    bg:'linear-gradient(135deg,#111111,#222222)',
+    emblem:'⛏️',
+    photo1:'foto5.jpg', p1label:'Cerro Rico de Potosí',
+    photo2:'foto6.jpg', p2label:'Laguna Colorada',
+    desc:'Potosí, a 4.090 m de altitud, fue en el siglo XVII la ciudad más grande de las Américas gracias a la plata de su Cerro Rico. Patrimonio de la Humanidad, sus calles coloniales, iglesias barrocas y la leyenda del Tío minero vibran de historia. Su riqueza natural incluye la Laguna Colorada de flamingos rosados y el imponente Salar de Uyuni, el espejo más grande del mundo.'
+  },
+
+  /* 4 · CHUQUISACA
+     Bandera:  (bicolor horizontal) */
+  {
+    id:'chuquisaca', name:'Chuquisaca', capital:'Sucre',
+    founded:'23 de enero de 1826',
+    population:'650.000 hab.', area:'51.524 km²',
+    climate:'Templado y agradable',
+    c1:'#e0e0e0', c2:'#006400',
+    flagStripes:['#f0f0f0','#006400'],
+    bg:'linear-gradient(135deg,#0a0a0a,#001a00)',
+    emblem:'🏛️',
+    photo1:'foto7.jpg', p1label:'Plaza 25 de Mayo, Sucre',
+    photo2:'foto8.jpg', p2label:'Catedral Metropolitana',
+    desc:'Sucre, la capital constitucional de Bolivia, es la Ciudad Blanca por sus magníficas fachadas encaladas declaradas Patrimonio de la Humanidad en 1991. Aquí se firmó la independencia en la Casa de la Libertad. Su clima primaveral eterno, sus universidades centenarias y la colección de huellas de dinosaurios más grande del mundo en Cal Orcko la hacen única e irresistible.'
+  },
+
+  /* 5 · TARIJA
+  */
+  {
+    id:'tarija', name:'Tarija', capital:'Tarija',
+    founded:'26 de octubre de 1826',
+    population:'583.000 hab.', area:'37.623 km²',
+    climate:'Templado mediterráneo',
+    c1:'#cc0000', c2:'#f5f5f5',
+    flagStripes:['#cc0000','#f5f5f5','#cc0000'],
+    bg:'linear-gradient(135deg,#1a0000,#1a1a1a)',
+    emblem:'🍇',
+    photo1:'foto9.jpg',  p1label:'Plaza Principal de Tarija',
+    photo2:'foto10.jpg', p2label:'Viñedos tarijeños',
+    desc:'Tarija, el jardín de Bolivia, es la cuna del vino boliviano y la cultura chapaca que fusiona influencia andina y española en una alegría única. Su clima es el más benigno del país. Los viñedos de los valles centrales producen vinos de altura admirados internacionalmente. Sus carnavales, su gastronomía de sabrosas empanadas y la hospitalidad de su gente hacen de Tarija un paraíso verde y dulce.'
+  },
+
+  /* 6 · COCHABAMBA
+     Bandera: verde · blanco (bicolor horizontal) */
+  {
+    id:'cochabamba', name:'Cochabamba', capital:'Cochabamba',
+    founded:'28 de julio de 1826',
+    population:'1.995.000 hab.', area:'55.631 km²',
+    climate:'Templado / Eterna primavera',
+    c1:'#008000', c2:'#f0f0f0',
+    flagStripes:['#008000','#f0f0f0'],
+    bg:'linear-gradient(135deg,#001500,#0d0d0d)',
+    emblem:'🌸',
+    photo1:'foto11.jpg', p1label:'Vista de Cochabamba',
+    photo2:'foto12.jpg', p2label:'Cristo de la Concordia',
+    desc:'Cochabamba, la Llajta o Ciudad Jardín, goza del clima más agradable de Bolivia, conocida como "la tierra de la eterna primavera". Su gastronomía es legendaria: chicha, pique a lo macho y silpancho son íconos nacionales. El Cristo de la Concordia, más alto que el de Río de Janeiro, bendice la ciudad desde el cerro San Pedro. Sus mercados y su calidez la convierten en la capital gastronómica del país.'
+  },
+
+  /* 7 · SANTA CRUZ
+     Bandera: verde · blanco · verde (tricolor horizontal) */
+  {
+    id:'santacruz', name:'Santa Cruz', capital:'Santa Cruz de la Sierra',
+    founded:'26 de febrero de 1826',
+    population:'3.370.000 hab.', area:'370.621 km²',
+    climate:'Tropical húmedo',
+    c1:'#007a3d', c2:'#f5f5f5',
+    flagStripes:['#007a3d','#f5f5f5','#007a3d'],
+    bg:'linear-gradient(135deg,#001a07,#0d0d0d)',
+    emblem:'🌴',
+    photo1:'foto13.jpg', p1label:'Santa Cruz de la Sierra',
+    photo2:'foto14.jpg', p2label:'Misiones jesuíticas',
+    desc:'Santa Cruz es el motor económico de Bolivia y el departamento más extenso, cubriendo el 34% del territorio nacional. La metrópolis vibra con música, moda y gastronomía cosmopolita. La Chiquitanía resguarda iglesias jesuíticas declaradas Patrimonio Mundial. El Parque Nacional Noel Kempff Mercado y la exuberante biodiversidad amazónica hacen de este departamento un universo en sí mismo.'
+  },
+
+  /* 8 · BENI
+     Bandera: celeste · blanco · celeste (tricolor horizontal) */
+  {
+    id:'beni', name:'Beni', capital:'Trinidad',
+    founded:'18 de noviembre de 1842',
+    population:'473.000 hab.', area:'213.564 km²',
+    climate:'Tropical amazónico',
+    c1:'#009bde', c2:'#f5f5f5',
+    flagStripes:['#009bde','#f5f5f5','#009bde'],
+    bg:'linear-gradient(135deg,#001520,#0d0d0d)',
+    emblem:'🦜',
+    photo1:'foto15.jpg', p1label:' Beni',
+    photo2:'foto16.jpg', p2label:'Río Mamoré',
+    desc:'El Beni es la tierra del agua, la selva y el gaucho amazónico beniano. Sus sabanas inundables, la selva tropical exuberante y el río Mamoré conforman uno de los ecosistemas más ricos del planeta. Comunidades indígenas mojeñas, sirionós y chimanes guardan una cosmología ancestral profunda. El rodeo beniano, la música folkórica y la hospitalidad del llano hacen del Beni un tesoro natural de Bolivia.'
+  },
+
+  /* 9 · PANDO
+     Bandera: verde · azul · verde (tricolor horizontal) */
+  {
+    id:'pando', name:'Pando', capital:'Cobija',
+    founded:'24 de septiembre de 1938',
+    population:'134.000 hab.', area:'63.827 km²',
+    climate:'Tropical lluvioso',
+    c1:'#008000', c2:'#002fa7',
+    flagStripes:['#008000','#002fa7','#008000'],
+    bg:'linear-gradient(135deg,#001500,#00001a)',
+    emblem:'🌿',
+    photo1:'foto17.jpg', p1label:'Cobija, capital de Pando',
+    photo2:'foto18.jpg', p2label:'Selva Amazónica',
+    desc:'Pando es el departamento más pequeño y remoto de Bolivia, pero uno de los más biodiversos del planeta. Cubierto casi en su totalidad por selva amazónica, limita con Brasil y Perú en el corazón de la Amazonía. Cobija flota entre dos ríos en la frontera tripartita. La recolección de castaña, copaiba y plantas medicinales conecta a sus habitantes con la memoria vegetal del bosque primario más generoso de la Tierra.'
+  }
+];
+
+/* ── BUILD GRID ── */
+function buildGrid() {
+  const grid = document.getElementById('main-grid');
+  departments.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'dept-card';
+    card.style.setProperty('--c1', d.c1);
+    card.style.setProperty('--c2', d.c2);
+    const strips = d.flagStripes.map(c => `<span style="background:${c}"></span>`).join('');
+    card.innerHTML = `
+      <div class="neon-border"></div>
+      <div class="card-flag-strip">${strips}</div>
+      <div class="card-photos">
+        <div class="card-photo" style="background-image:url('${d.photo1}')"></div>
+        <div class="card-photo" style="background-image:url('${d.photo2}')"></div>
+        <div class="card-photo-overlay"></div>
+      </div>
+      <div class="card-emblem">${d.emblem}</div>
+      <div class="card-body">
+        <div class="card-dept-name">${d.name}</div>
+        <div class="card-capital">✦ Capital: ${d.capital}</div>
+        <div class="card-stats">
+          <div class="stat-pill">👥 <span>${d.population}</span></div>
+          <div class="stat-pill">📐 <span>${d.area}</span></div>
+        </div>
+        <button class="card-btn" onclick="openDept('${d.id}')">
+          Explorar
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+/* ── OPEN DEPT ── */
+function openDept(id) {
+  const d = departments.find(x => x.id === id);
+  if (!d) return;
+
+  document.getElementById('main-page').classList.remove('active');
+  document.getElementById('dept-page').classList.add('active');
+
+  document.documentElement.style.setProperty('--d-c1', d.c1);
+  document.documentElement.style.setProperty('--d-c2', d.c2);
+  document.getElementById('dept-bg').style.background = d.bg;
+
+  // Flag
+  
+  document.getElementById('flag-emblem').textContent = d.emblem;
+  document.getElementById('dept-hero-name').textContent = d.name;
+
+  // Info
+  document.getElementById('info-grid').innerHTML = `
+    <div class="info-card">
+      <span class="info-icon">🏙️</span>
+      <div class="info-label">Capital</div>
+      <div class="info-value hl">${d.capital}</div>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">📅</span>
+      <div class="info-label">Fundación</div>
+      <div class="info-value">${d.founded}</div>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">👥</span>
+      <div class="info-label">Habitantes</div>
+      <div class="info-value hl">${d.population}</div>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">📐</span>
+      <div class="info-label">Superficie</div>
+      <div class="info-value">${d.area}</div>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">🌤️</span>
+      <div class="info-label">Clima</div>
+      <div class="info-value">${d.climate}</div>
+    </div>`;
+
+  // Photos
+  document.getElementById('photos-grid').innerHTML = `
+    <div class="dept-photo">
+      <img src="${d.photo1}" alt="${d.p1label}">
+      <div class="dept-photo-overlay"></div>
+      <div class="photo-label">${d.p1label}</div>
+    </div>
+    <div class="dept-photo">
+      <img src="${d.photo2}" alt="${d.p2label}">
+      <div class="dept-photo-overlay"></div>
+      <div class="photo-label">${d.p2label}</div>
+    </div>`;
+
+  document.getElementById('dept-desc').textContent = d.desc;
+
+  ['nd1','nd2'].forEach(nid => {
+    const el = document.getElementById(nid);
+    el.style.background = `linear-gradient(90deg,transparent,${d.c1},${d.c2},transparent)`;
+    el.style.boxShadow  = `0 0 12px ${d.c1}`;
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── GO HOME ── */
+function goHome() {
+  document.getElementById('dept-page').classList.remove('active');
+  document.getElementById('main-page').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+buildGrid();
+</script>
+</body>
+</html>
